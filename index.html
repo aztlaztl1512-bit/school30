@@ -1,177 +1,181 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نموذج 13 - التناظر اللفظي - أ. عبدالعزيز الفيفي</title>
+    <title>تحدي القدرات - التناظر اللفظي نموذج 13</title>
     <style>
-        :root {
-            --primary: #2b6cb0;
-            --accent: #e53e3e;
-            --bg: #f7fafc;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
-        .quiz-container {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 700px;
-            border: 2px solid #e2e8f0;
-        }
-        .header { text-align: center; border-bottom: 2px solid #edf2f7; padding-bottom: 20px; margin-bottom: 20px; }
-        .school-name { color: var(--accent); font-weight: bold; font-size: 1.2rem; }
-        .teacher-name { color: var(--primary); font-weight: bold; margin-top: 5px; }
-        .question-box { margin-bottom: 25px; display: none; }
-        .question-box.active { display: block; }
-        .question-text { font-size: 1.3rem; font-weight: 800; color: #2d3748; margin-bottom: 15px; background: #ebf8ff; padding: 15px; border-radius: 10px; border-right: 5px solid var(--primary); }
-        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .option-btn { padding: 15px; border: 2px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; transition: 0.3s; font-weight: 600; font-size: 1.1rem; }
-        .option-btn:hover { background: #f0f4f8; border-color: var(--primary); }
-        .option-btn.correct { background: #c6f6d5; border-color: #38a169; }
-        .option-btn.wrong { background: #fed7d7; border-color: #e53e3e; }
-        .hint-box { margin-top: 15px; padding: 15px; background: #fffaf0; border-radius: 10px; border: 1px solid #feebc8; color: #744210; display: none; font-size: 0.95rem; line-height: 1.6; }
-        .nav-btns { margin-top: 20px; display: flex; justify-content: space-between; }
-        .btn { padding: 10px 25px; border-radius: 10px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        :root { --primary: #1a252f; --secondary: #2980b9; --success: #27ae60; --danger: #c0392b; --gold: #f1c40f; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eef2f3; margin: 0; padding: 20px; color: #2c3e50; }
+        .container { max-width: 850px; margin: auto; background: white; padding: 40px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); border-top: 10px solid var(--primary); }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #f1f1f1; padding-bottom: 20px; }
+        .school-info { font-size: 1.4em; color: var(--secondary); font-weight: bold; margin-top: 5px; }
+        .student-board { background: #f8f9fa; padding: 15px 25px; border-radius: 15px; margin-bottom: 25px; border-right: 8px solid var(--gold); display: flex; justify-content: space-between; align-items: center; }
+        .timer-display { font-weight: bold; font-size: 1.5em; color: var(--primary); background: white; padding: 8px 20px; border-radius: 12px; border: 2px solid var(--secondary); }
+        .timer-warning { color: var(--danger); border-color: var(--danger); animation: pulse 0.6s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .question-box h3 { background: #fdfdfd; padding: 25px; border-radius: 15px; border: 2px dashed #dcdde1; margin-top: 0; font-size: 1.3em; line-height: 1.5; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; list-style: none; padding: 0; }
+        .options-grid li { padding: 18px; border: 2px solid #edeff2; border-radius: 15px; cursor: pointer; text-align: center; transition: 0.3s; font-size: 1.1em; font-weight: 500; background: #fff; }
+        .options-grid li.correct-flash { background: #d4edda !important; border-color: #28a745 !important; color: #155724 !important; }
+        .options-grid li.selected { background: var(--secondary); color: white; border-color: var(--secondary); }
+        .feedback { margin-top: 25px; padding: 20px; border-radius: 15px; display: none; font-size: 1.05em; border-right: 10px solid; }
+        .btn { width: 100%; padding: 18px; border: none; border-radius: 12px; cursor: pointer; font-size: 20px; font-weight: bold; margin-top: 25px; transition: 0.3s; }
+        .btn-start { background: var(--success); color: white; }
         .btn-next { background: var(--primary); color: white; }
-        .score-screen { text-align: center; display: none; }
-        .final-score { font-size: 3rem; color: var(--primary); font-weight: 900; }
+        .footer-note { text-align: center; margin-top: 40px; padding-top: 25px; border-top: 2px solid #eee; color: #7f8c8d; }
     </style>
 </head>
 <body>
-
-<div class="quiz-container">
+<div class="container">
     <div class="header">
-        <div class="school-name">ثانوية الأمير عبدالمجيد 🏰</div>
-        <h2>بوابة القدرات - التناظر اللفظي (نموذج 13)</h2>
-        <div class="teacher-name">إعداد الأستاذ: عبدالعزيز الفيفي 👨‍🏫</div>
+        <h1>🚀 تحدي القدرات: التناظر اللفظي (نموذج 13)</h1>
+        <div class="school-info">ثانوية الأمير عبدالمجيد 🏫🎓</div>
+        <div style="margin-top: 10px; font-size: 1.2em; color: #34495e;">إعداد: أ / عبدالعزيز الفيفي 👨‍🏫</div>
     </div>
 
-    <div id="quiz-body">
-        </div>
+    <div id="start-screen">
+        <p style="text-align: center; font-size: 1.2em;">الزمن: 45 ثانية للسؤال. التحدي يعتمد على اختيار العلاقة الأدق والأكثر خفاءً.</p>
+        <input type="text" id="name-input" placeholder="أدخل اسمك يا بطل..." style="width: 100%; padding: 18px; border-radius: 12px; border: 2px solid #ddd; margin-bottom: 20px; font-size: 16px; text-align: center;">
+        <button class="btn btn-start" onclick="initQuiz()">انطلاق للتحدي ⚡</button>
+    </div>
 
-    <div class="score-screen" id="score-screen">
-        <h2>النتيجة النهائية</h2>
-        <div class="final-score" id="score-text">0</div>
-        <p>✨ بارك الله في جهودكم طلابنا الأعزاء ✨</p>
-        <button class="btn btn-next" onclick="location.reload()">إعادة الاختبار</button>
+    <div id="quiz-ui" style="display:none;">
+        <div class="student-board"><span id="student-tag"></span><div id="timer-text" class="timer-display">45 ث</div></div>
+        <div id="quiz-content"></div>
+        <button id="next-btn" class="btn btn-next" onclick="nextQuestion()" style="display:none;">السؤال التالي ⬅️</button>
+    </div>
+
+    <div id="results" style="display:none;">
+        <h2 style="text-align: center; color: var(--success);">تم اجتياز تحدي التناظر اللفظي! 🏆</h2>
+        <div id="score-box" style="text-align: center; font-size: 2.2em; margin: 20px 0; font-weight: bold;"></div>
+        <div id="summary-list"></div>
+        <div class="footer-note">أنت مشروع بطل متميز.. استمر في التدريب 🌟<br><strong>أ / عبدالعزيز الفيفي</strong></div>
     </div>
 </div>
 
 <script>
-    const questions = [
-        {
-            q: "رئة : تنفس",
-            options: [
-                { text: "عقل : تفكير", isCorrect: true },
-                { text: "عين : رؤية", isCorrect: false },
-                { text: "أذن : سمع", isCorrect: false },
-                { text: "معدة : هضم", isCorrect: false }
-            ],
-            hint: "الرئة عضو والوظيفة حيوية ومستمرة لا تنقطع، والتفكير وظيفة العقل الحيوية المستمرة. لاحظ أن بقية الخيارات وظائف حسية. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓"
-        },
-        {
-            q: "كعبة : طواف",
-            options: [
-                { text: "محراب : صلاة", isCorrect: false },
-                { text: "صفا : سعي", isCorrect: true },
-                { text: "مسجد : اعتكاف", isCorrect: false },
-                { text: "جبل : تسلق", isCorrect: false }
-            ],
-            hint: "مكان وعبادة ركنية، الصفا مكان للسعي وهو ركن في الحج والعمرة كطواف الكعبة. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓"
-        },
-        {
-            q: "نهار : ضياء",
-            options: [
-                { text: "نار : إحراق", isCorrect: true },
-                { text: "شمس : حرارة", isCorrect: false },
-                { text: "مصباح : كهرباء", isCorrect: false },
-                { text: "ثلج : برودة", isCorrect: false }
-            ],
-            hint: "النهار يلازمه الضياء (علاقة تلازمية)، والنار يلازمها الإحراق. ركز على ملازمة الأثر. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓"
-        },
-        {
-            q: "بذرة : شجرة",
-            options: [
-                { text: "نطفة : جنين", isCorrect: true },
-                { text: "طفل : رجل", isCorrect: false },
-                { text: "يرقة : فراشة", isCorrect: false },
-                { text: "عجين : خبز", isCorrect: false }
-            ],
-            hint: "البذرة تتحول لشجرة (بداية خلق ونمو)، والنطفة تتحول لجنين. اليرقة تحول شكلي والطفل نمو مرحلي. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓"
-        },
-        {
-            q: "ساعة : وقت",
-            options: [
-                { text: "بوصلة : اتجاه", isCorrect: true },
-                { text: "ميزان : ثقل", isCorrect: false },
-                { text: "منقلة : زاوية", isCorrect: false },
-                { text: "ترمومتر : حرارة", isCorrect: false }
-            ],
-            hint: "أداة لتحديد معيار معنوي (الوقت)، والبوصلة لتحديد معيار معنوي (الاتجاه). بقية الأدوات تقيس كميات مادية. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓"
-        }
-        // يمكن إضافة بقية الـ 25 سؤالاً هنا بنفس النمط
-    ];
+const TIME_LIMIT = 45; 
+const quizData = [
+    { q: "رئة : تنفس", a: ["معدة : هضم", "عقل : تفكير", "عين : رؤية", "أذن : سمع"], c: 1, r: "عضو ووظيفته الحيوية (غير الإرادية والمستمرة)، التفكير هو الوظيفة الحيوية للعقل مثل تنفس الرئة. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "كعبة : طواف", a: ["محراب : صلاة", "مسجد : اعتكاف", "صفا : سعي", "جبل : تسلق"], c: 2, r: "مكان وعبادة ركنية فيه؛ الصفا مكان للسعي الركني كطواف الكعبة. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "ليل : ظلام", a: ["نار : إحراق", "شمس : ضياء", "مطر : عشب", "ثلج : برودة"], c: 0, r: "تلازم الأثر؛ الليل يلازمه الظلام والنار يلازمها الإحراق. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "قلم : كتابة", a: ["سيف : قتال", "مبضع : جراحة", "فأس : قطع", "ملعقة : أكل"], c: 1, r: "أداة ووظيفتها الدقيقة جداً؛ المبضع للجراحة كالقلم للكتابة. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "عجين : خبز", a: ["رمل : زجاج", "دقيق : قمح", "لبن : زبدة", "بترول : بنزين"], c: 0, r: "تحول مادي بالحرارة؛ الرمل يتحول لزجاج كالعجين للخبز. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "غابة : أشجار", a: ["بحر : سمك", "مدينة : بيوت", "مكتبة : كتب", "سماء : نجوم"], c: 2, r: "مكان يضم أشياء ثابتة ومنظمة؛ المكتبة تضم الكتب. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "ساعة : وقت", a: ["ميزان : ثقل", "بوصلة : اتجاه", "ترمومتر : حرارة", "منقلة : زاوية"], c: 1, r: "أداة لتحديد معيار معنوي (الوقت/الاتجاه). الميزان يقيس كمية مادية. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "كلمة : جملة", a: ["حلقة : سلسلة", "غرفة : منزل", "صفحة : كتاب", "لاعب : فريق"], c: 0, r: "جزء من كل في تتابع خطي؛ الحلقة جزء من سلسلة كالكلمة من الجملة. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "نوم : راحة", a: ["سفر : تعب", "طعام : شبع", "عمل : مال", "مذاكرة : نجاح"], c: 3, r: "سبب ونتيجة معنوية إيجابية؛ المذاكرة تؤدي للنجاح كالنوم للراحة. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "أسد : زئير", a: ["كلب : نباح", "أفعى : فحيح", "حمام : هديل", "ريح : صرير"], c: 2, r: "صوت الكائن؛ الهديل صوت الحمام والزئير صوت الأسد. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "جفن : عين", a: ["سور : حديقة", "غلاف : كتاب", "ستار : نافذة", "قبعة : رأس"], c: 1, r: "إحاطة وحماية متحركة؛ الغلاف يحيط بالكتاب ويحميه كالجفن للعين. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "إهمال : فشل", a: ["جهل : ضياع", "ظلم : قهر", "سرعة : حادث", "بخل : فقر"], c: 2, r: "سبب يؤدي لنتيجة سلبية مباشرة؛ السرعة تؤدي للحادث. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "طبيب : سماعة", a: ["جندي : سلاح", "مهندس : مسطرة", "نجار : منشار", "فلاح : محراث"], c: 0, r: "أداة الشخص الأساسية؛ السلاح أداة الجندي كالسماعة للطبيب. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "نخيل : تمر", a: ["بقر : حليب", "غنم : صوف", "شجر : فاكهة", "نحل : عسل"], c: 3, r: "مصدر طبيعي ينتج مادة سكرية؛ النحل ينتج العسل والنخيل التمر. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "صيف : حرارة", a: ["ربيع : تفتح", "خريف : تساقط", "شتاء : برودة", "نهار : ضياء"], c: 2, r: "صفة الفصل الثابتة؛ الشتاء يتصف بالبرودة كالصيف بالحرارة. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "منزل : جدران", a: ["خيمة : أوتاد", "كتاب : صفحات", "سيارة : عجلات", "جسم : عظام"], c: 3, r: "الهيكل الداعم الأساسي؛ العظام تدعم الجسم كالجدران للمنزل. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "القلب : الدم", a: ["المصباح : الضوء", "المروحة : الهواء", "البئر : الماء", "السحابة : المطر"], c: 1, r: "تحريك المادة؛ المروحة تحرك الهواء كالقلب الذي يضخ الدم. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "غليان : تبخر", a: ["اجتهاد : نجاح", "زلازل : دمار", "سرعة : وصول", "إهمال : ضياع"], c: 1, r: "نتيجة فيزيائية حتمية؛ الزلازل تدمر كالتبخر الناتج عن الغليان. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "سيف : غمد", a: ["خنجر : جراب", "عين : محجر", "قدم : نعل", "جوال : حافظة"], c: 1, r: "مكان الاستقرار الطبيعي المحيط؛ المحجر يحيط بالعين كالغمد للسيف. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "طائرة : مطار", a: ["سيارة : طريق", "قطار : سكة", "سفينة : ميناء", "جندي : خندق"], c: 2, r: "مكان التوقف النهائي؛ السفينة ترسو في الميناء كالطائرة في المطار. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "صيام : إفطار", a: ["نوم : استيقاظ", "عمل : راحة", "صلاة : تسليم", "موت : حياة"], c: 0, r: "نهاية العملية؛ الاستيقاظ نهاية النوم كالإفطار نهاية الصيام. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "بذرة : شجرة", a: ["طفل : شاب", "نواة : تمرة", "يرقة : فراشة", "مطر : عشب"], c: 2, r: "مرحلة تحول نمو كاملة؛ اليرقة تصبح فراشة كالبذرة شجرة. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "صيدلية : دواء", a: ["مستشفى : مريض", "مكتبة : كتب", "غابة : حطب", "بحر : لؤلؤ"], c: 1, r: "مكان بيع وتخزين؛ المكتبة للكتب كالصيدلية للدواء. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "فصل : سنة", a: ["دقيقة : ساعة", "شهر : عام", "يوم : أسبوع", "ساعة : يوم"], c: 2, r: "جزء من كل (تقسيم محدد)؛ الأسبوع يضم أياماً والسنة فصولاً. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" },
+    { q: "بحر : سفينة", a: ["فضاء : قمر", "صحراء : جمل", "طريق : حافلة", "سماء : طائرة"], c: 3, r: "وسيلة نقل ميكانيكية في وسط؛ الطائرة في السماء كالسفينة في البحر. ✨ أ / عبد العزيز الفيفي - ثانوية الأمير عبدالمجيد 🎓" }
+];
 
-    let currentIdx = 0;
-    let score = 0;
+let currentPos = 0, score = 0, stdName = "", records = [], timerId = null, timeLeft = TIME_LIMIT;
 
-    function renderQuestion() {
-        const quizBody = document.getElementById('quiz-body');
-        const qData = questions[currentIdx];
-        
-        quizBody.innerHTML = `
-            <div class="question-box active">
-                <div class="question-text">السؤال ${currentIdx + 1}: ${qData.q}</div>
-                <div class="options">
-                    ${qData.options.map((opt, i) => `
-                        <button class="option-btn" onclick="checkAnswer(this, ${opt.isCorrect})">${opt.text}</button>
-                    `).join('')}
-                </div>
-                <div class="hint-box" id="hint-${currentIdx}">${qData.hint}</div>
-                <div class="nav-btns">
-                    <button class="btn btn-next" id="next-btn" style="display:none" onclick="nextQuestion()">السؤال التالي ⬅️</button>
-                </div>
-            </div>
-        `;
-    }
-
-    function checkAnswer(btn, isCorrect) {
-        const options = document.querySelectorAll('.option-btn');
-        options.forEach(b => b.disabled = true);
-        
-        if(isCorrect) {
-            btn.classList.add('correct');
-            score++;
-        } else {
-            btn.classList.add('wrong');
-        }
-        
-        document.getElementById(`hint-${currentIdx}`).style.display = 'block';
-        document.getElementById('next-btn').style.display = 'block';
-    }
-
-    function nextQuestion() {
-        currentIdx++;
-        if(currentIdx < questions.length) {
-            renderQuestion();
-        } else {
-            document.getElementById('quiz-body').style.display = 'none';
-            document.getElementById('score-screen').style.display = 'block';
-            document.getElementById('score-text').innerText = `${score} / ${questions.length}`;
-        }
-    }
-
+function initQuiz() {
+    stdName = document.getElementById('name-input').value.trim();
+    if(!stdName) return alert("الاسم مطلوب للمشاركة في التحدي!");
+    document.getElementById('start-screen').style.display = "none";
+    document.getElementById('quiz-ui').style.display = "block";
+    document.getElementById('student-tag').innerHTML = `👤 المتحدي: <strong>${stdName}</strong>`;
     renderQuestion();
-</script>
+}
 
+function runTimer() {
+    timeLeft = TIME_LIMIT;
+    const timerBox = document.getElementById('timer-text');
+    timerBox.innerText = `${timeLeft} ث`;
+    timerBox.classList.remove('timer-warning');
+    clearInterval(timerId);
+    timerId = setInterval(() => {
+        timeLeft--;
+        timerBox.innerText = `${timeLeft} ث`;
+        if(timeLeft <= 7) timerBox.classList.add('timer-warning');
+        if(timeLeft <= 0) {
+            clearInterval(timerId);
+            handleTimeUp();
+        }
+    }, 1000);
+}
+
+function renderQuestion() {
+    const data = quizData[currentPos];
+    document.getElementById('quiz-content').innerHTML = `
+        <div style="color:#7f8c8d; font-weight:bold; margin-bottom:15px;">السؤال ${currentPos + 1} من ${quizData.length}</div>
+        <div class="question-box"><h3>العلاقة بين: (${data.q})</h3></div>
+        <ul class="options-grid" id="opts">
+            ${data.a.map((opt, i) => `<li id="opt-${i}" onclick="onSelect(this, ${i})">${opt}</li>`).join('')}
+        </ul>
+        <div id="fb" class="feedback"></div>
+    `;
+    document.getElementById('next-btn').style.display = "none";
+    runTimer();
+}
+
+function onSelect(el, idx) {
+    if(document.getElementById('next-btn').style.display === "block") return;
+    clearInterval(timerId);
+    const data = quizData[currentPos];
+    const isCorrect = (idx === data.c);
+    if(isCorrect) score++;
+    
+    records.push({q: data.q, user: data.a[idx], correct: data.a[data.c], isCorrect, r: data.r});
+    showFeedback(isCorrect, data.r);
+}
+
+function handleTimeUp() {
+    if(document.getElementById('next-btn').style.display === "block") return;
+    const data = quizData[currentPos];
+    const correctOption = document.getElementById(`opt-${data.c}`);
+    correctOption.classList.add('correct-flash');
+
+    records.push({q: data.q, user: "انتهى الوقت", correct: data.a[data.c], isCorrect: false, r: data.r});
+    showFeedback(false, "انتهى الوقت! لاحظ الإجابة الصحيحة المحددة باللون الأخضر.<br>" + data.r);
+}
+
+function showFeedback(isCorrect, reason) {
+    const fb = document.getElementById('fb');
+    fb.style.display = "block";
+    fb.style.borderColor = isCorrect ? "var(--success)" : "var(--danger)";
+    fb.style.background = isCorrect ? "#eafaf1" : "#fdedec";
+    fb.innerHTML = `<strong>${isCorrect ? 'أحسنت! ✅' : 'انتبه.. ❌'}</strong><br>${reason}`;
+    document.getElementById('next-btn').style.display = "block";
+}
+
+function nextQuestion() {
+    currentPos++;
+    if(currentPos < quizData.length) renderQuestion();
+    else finalize();
+}
+
+function finalize() {
+    document.getElementById('quiz-ui').style.display = "none";
+    document.getElementById('results').style.display = "block";
+    document.getElementById('score-box').innerText = `النتيجة: ${score} من ${quizData.length}`;
+    let html = "<h4>تقرير التحليل النهائي للتناظر اللفظي:</h4>";
+    records.forEach((rec, i) => {
+        html += `<div style="padding:15px; border-bottom:1px solid #eee; margin-bottom:12px; border-radius:12px; background:#fdfdfd; border-right: 5px solid ${rec.isCorrect?'var(--success)':'var(--danger)'}">
+            <strong>س${i+1}. العلاقة بين (${rec.q})</strong><br>
+            اختيارك: <span style="color:${rec.isCorrect?'var(--success)':'var(--danger)'}">${rec.user}</span> | الصواب: <span style="color:var(--success)">${rec.correct}</span><br>
+            <small>💡 الشرح: ${rec.r}</small>
+        </div>`;
+    });
+    document.getElementById('summary-list').innerHTML = html;
+}
+</script>
 </body>
 </html>
